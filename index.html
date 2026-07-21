@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IBONARIUM — Cosmos Intelligence Hub</title>
+    <meta
+      name="description"
+      content="Real-time space weather, solar system intelligence, and astronomical event monitoring. Powered by NASA Eyes, NOAA SWPC, NASA Open APIs, Celestrak."
+    />
+    <meta name="theme-color" content="#05060a" />
+    <link rel="preconnect" href="https://services.swpc.noaa.gov" />
+    <link rel="preconnect" href="https://api.nasa.gov" />
+    <link rel="preconnect" href="https://eyes.nasa.gov" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='6' fill='%23ffd60a'/%3E%3Ccircle cx='18' cy='18' r='13' fill='none' stroke='%23ffd60a' stroke-opacity='0.6' stroke-dasharray='2 4'/%3E%3Ccircle cx='31' cy='18' r='2' fill='%234cc9f0'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <!-- ============== TOP BAR ============== -->
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 36 36" class="brand-logo" aria-hidden="true">
+          <circle cx="18" cy="18" r="6" fill="url(#sunGrad)" />
+          <circle cx="18" cy="18" r="13" fill="none" stroke="#ffd60a" stroke-opacity="0.65" stroke-dasharray="2 4" />
+          <circle cx="31" cy="18" r="2.4" fill="#4cc9f0" />
+          <circle cx="9" cy="22" r="1.6" fill="#e0613a" />
+          <circle cx="20" cy="6" r="1.2" fill="#e5c884" />
+          <defs>
+            <radialGradient id="sunGrad">
+              <stop offset="0%" stop-color="#fff5d0" />
+              <stop offset="40%" stop-color="#ffd60a" />
+              <stop offset="100%" stop-color="#ff9e00" />
+            </radialGradient>
+          </defs>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">IBONARIUM</span>
+          <span class="brand-tag">COSMOS INTELLIGENCE HUB</span>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs" aria-label="NASA Eyes apps">
+        <button data-app="solar-system" class="tab active">
+          <span class="tab-icon">⊙</span> COSMOS
+        </button>
+        <button data-app="earth" class="tab">
+          <span class="tab-icon">◐</span> EARTH
+        </button>
+        <button data-app="mars" class="tab">
+          <span class="tab-icon">●</span> MARS
+        </button>
+        <button data-app="asteroids" class="tab">
+          <span class="tab-icon">⋆</span> ASTEROIDS
+        </button>
+        <button data-app="dsn" class="tab">
+          <span class="tab-icon">⌬</span> DSN
+        </button>
+        <button data-app="events" class="tab" title="Solar Events">
+          <span class="tab-icon">⚡</span> EVENTS
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="live-pill">
+          <span class="dot dot-yellow pulse"></span>
+          <span class="live-text">LIVE</span>
+        </div>
+        <div class="utc-clock" id="utcClock">
+          <span class="dot dot-green pulse"></span>
+          <span class="meta">UTC</span>
+          <span class="mono gold" id="utcTime">—:—:—</span>
+          <span class="meta mute" id="utcDate">— — —</span>
+        </div>
+        <a
+          class="icon-btn"
+          href="https://www.swpc.noaa.gov/"
+          target="_blank"
+          rel="noreferrer"
+          title="NOAA SWPC"
+          aria-label="NOAA SWPC"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </a>
+        <a
+          class="icon-btn"
+          href="https://eyes.nasa.gov/"
+          target="_blank"
+          rel="noreferrer"
+          title="Open NASA Eyes in new tab"
+          aria-label="Open NASA Eyes in new tab"
+        >
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- ============== MAIN GRID ============== -->
+    <main class="main-grid">
+      <!-- LEFT: Solar Intelligence -->
+      <aside class="panel panel-left" id="solarPanel">
+        <div class="panel-header">
+          <div>
+            <h2 class="heading">SOLAR INTELLIGENCE</h2>
+            <p class="meta mute">REAL-TIME SOLAR &amp; SPACE WEATHER</p>
+          </div>
+          <div class="live-tag">
+            <span class="dot dot-green pulse"></span>
+            <span class="meta green">REAL-TIME</span>
+          </div>
+        </div>
+        <div class="panel-body" id="solarMetrics">
+          <!-- metrics injected by app.js -->
+          <div class="skeleton-list" id="solarSkeleton">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div>
+            <span class="meta mute">SOURCE</span>
+            <span class="mono dim source-label" id="solarSource">—</span>
+          </div>
+          <div class="text-right">
+            <span class="meta mute">UPDATED</span>
+            <span class="mono green" id="solarUpdated">—</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: NASA Eyes iframe -->
+      <section class="panel panel-center">
+        <div class="eyes-toolbar">
+          <div class="eyes-app-switcher" id="appSwitcher">
+            <button data-app="solar-system" class="app-btn active" title="Eyes on the Solar System">
+              SOLAR SYSTEM
+            </button>
+            <button data-app="earth" class="app-btn" title="Eyes on the Earth">EARTH</button>
+            <button data-app="mars" class="app-btn" title="Eyes on Mars">MARS</button>
+            <button data-app="asteroids" class="app-btn" title="Eyes on Asteroids">ASTEROIDS</button>
+            <button data-app="dsn" class="app-btn" title="Deep Space Network">DSN</button>
+          </div>
+          <div class="eyes-info">
+            <span class="meta mute" id="eyesAppLabel">EYES ON THE SOLAR SYSTEM</span>
+            <button
+              type="button"
+              class="eyes-expand-btn"
+              id="eyesExpandBtn"
+              title="Expand to fullscreen"
+              aria-pressed="false"
+            >
+              <svg class="icon-expand" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9" />
+                <polyline points="9 21 3 21 3 15" />
+                <line x1="21" y1="3" x2="14" y2="10" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              <svg class="icon-collapse" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                <polyline points="4 14 10 14 10 20" />
+                <polyline points="20 10 14 10 14 4" />
+                <line x1="14" y1="10" x2="21" y2="3" />
+                <line x1="3" y1="21" x2="10" y2="14" />
+              </svg>
+              <span class="expand-label">EXPAND</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="eyes-wrapper">
+          <iframe
+            id="eyesFrame"
+            src="https://eyes.nasa.gov/apps/solar-system/"
+            title="NASA Eyes on the Solar System"
+            loading="eager"
+            allow="fullscreen; accelerometer; gyroscope; magnetometer; vr"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+
+          <div class="eyes-loading" id="eyesLoading">
+            <div class="eyes-loading-orb"></div>
+            <div class="mono gold">LOADING NASA EYES…</div>
+            <div class="meta mute">Initializing WebGL visualization</div>
+          </div>
+
+          <!-- Bottom-left HUD -->
+          <div class="hud hud-bl">
+            <div class="meta mute">VISUALIZATION</div>
+            <div class="mono white" id="hudViz">NASA EYES · SOLAR SYSTEM</div>
+            <div class="meta gold" id="hudSrc">NASA / JPL</div>
+          </div>
+
+          <!-- Bottom-right HUD -->
+          <div class="hud hud-br">
+            <div class="meta mute">DATA STREAM</div>
+            <div class="mono white" id="hudStream">—</div>
+            <div class="meta green" id="hudUpdated">—</div>
+          </div>
+
+          <!-- Top-left stamp -->
+          <div class="hud hud-tl">
+            <div class="meta mute">IBONARIUM · COSMOS INTELLIGENCE HUB · v2.0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Events + News -->
+      <aside class="panel panel-right">
+        <div class="panel-header">
+          <div>
+            <h2 class="heading">EVENTS &amp; NEWS</h2>
+            <p class="meta mute">REAL-TIME SOLAR &amp; SPACE FEED</p>
+          </div>
+          <div class="live-tag">
+            <span class="dot dot-cyan pulse"></span>
+            <span class="meta cyan">LIVE</span>
+          </div>
+        </div>
+
+        <div class="panel-body scroll" id="eventsFeed">
+          <!-- Solar events section -->
+          <section class="feed-section">
+            <div class="feed-section-head">
+              <span class="dot dot-yellow"></span>
+              <h3 class="section-title">SOLAR EVENTS</h3>
+              <span class="meta mute ml-auto" id="solarEventsCount">0</span>
+              <span class="meta mute">NASA DONKI</span>
+            </div>
+            <div id="donkiList" class="feed-list"></div>
+          </section>
+
+          <!-- NEO section -->
+          <section class="feed-section">
+            <div class="feed-section-head">
+              <span class="dot dot-cyan"></span>
+              <h3 class="section-title">NEAR-EARTH OBJECTS</h3>
+              <span class="meta mute ml-auto" id="neoCount">0</span>
+              <span class="meta mute">NASA NeoWS</span>
+            </div>
+            <div id="neoList" class="feed-list"></div>
+          </section>
+
+          <!-- APOD section -->
+          <section class="feed-section">
+            <div class="feed-section-head">
+              <span class="dot dot-cyan"></span>
+              <h3 class="section-title">APOD</h3>
+              <span class="meta mute ml-auto">NASA</span>
+            </div>
+            <div id="apodCard" class="feed-list"></div>
+          </section>
+
+          <!-- Launches section -->
+          <section class="feed-section">
+            <div class="feed-section-head">
+              <span class="dot dot-green"></span>
+              <h3 class="section-title">UPCOMING LAUNCHES</h3>
+              <span class="meta mute ml-auto" id="launchCount">0</span>
+              <span class="meta mute">LL2</span>
+            </div>
+            <div id="launchList" class="feed-list"></div>
+          </section>
+        </div>
+
+        <div class="panel-footer">
+          <div>
+            <span class="meta mute">FEEDS</span>
+            <span class="mono dim">DONKI · NeoWS · APOD · LL2</span>
+          </div>
+          <div class="text-right">
+            <span class="meta mute">REFRESH</span>
+            <span class="mono green">60s</span>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ============== STATUS BAR ============== -->
+    <footer class="statusbar">
+      <div class="status-item">
+        <span class="dot dot-green pulse"></span>
+        <span class="mono green">SYSTEM OPERATIONAL</span>
+      </div>
+      <div class="status-item hide-sm">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+        </svg>
+        <span class="mono mute" id="statMetrics">— METRICS</span>
+      </div>
+      <div class="status-item hide-sm">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        <span class="mono mute" id="statEvents">— EVENTS</span>
+      </div>
+      <div class="status-item hide-md">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+        <span class="mono mute" id="statNeo">— NEO</span>
+      </div>
+      <div class="status-item hide-md">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 18H3V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v12H5z" />
+          <path d="M19 18h-2V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v9h-2z" />
+          <path d="M9 18V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v14" />
+        </svg>
+        <span class="mono mute" id="statLaunches">— LAUNCHES</span>
+      </div>
+      <div class="status-item hide-sm">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <line x1="12" y1="20" x2="12.01" y2="20" />
+        </svg>
+        <span class="mono mute">POLL 60s</span>
+      </div>
+      <div class="status-spacer"></div>
+      <div class="status-item">
+        <span class="mono mute">APP</span>
+        <span class="mono gold" id="statApp">SOLAR-SYSTEM</span>
+      </div>
+      <div class="status-item">
+        <span class="mono mute">© IBONARIUM · <span id="statYear">2026</span></span>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
